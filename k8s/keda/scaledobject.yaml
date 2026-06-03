@@ -1,0 +1,25 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: image-worker-scaler
+  namespace: image-processing
+
+spec:
+  scaleTargetRef:
+    name: image-worker
+
+  minReplicaCount: 1
+  maxReplicaCount: 10
+
+  triggers:
+  - type: aws-sqs-queue
+
+    authenticationRef:
+      name: aws-auth
+
+    metadata:
+      queueURL: https://sqs.us-east-2.amazonaws.com/713545428997/trial-1-jobs
+
+      queueLength: "5"
+
+      awsRegion: us-east-2

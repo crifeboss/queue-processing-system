@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-worker
+  namespace: image-processing
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: image-worker
+  template:
+    metadata:
+      labels:
+        app: image-worker
+    spec:
+      serviceAccountName: image-worker
+      containers:
+      - name: worker
+        image: 713545428997.dkr.ecr.us-east-2.amazonaws.com/image-processor-worker:latest
+        env:
+        - name: QUEUE_URL
+          value: "YOUR_QUEUE_URL"
+        - name: BUCKET_NAME
+          value: "YOUR_BUCKET"
+        - name: TABLE_NAME
+          value: "image-processor-metadata"

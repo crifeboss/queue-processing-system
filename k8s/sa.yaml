@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: image-worker
+  namespace: image-processing
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::713545428997:role/worker-role-20260602160442118700000018
