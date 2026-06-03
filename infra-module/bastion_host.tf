@@ -7,7 +7,7 @@ resource "aws_security_group" "bastion" {
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
-    cidr_blocks = ["111.92.83.234/32"]
+    cidr_blocks = ["192.168.1.10/32"]
   }
 
   egress {
