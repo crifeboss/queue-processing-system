@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Processing Demo</title>
+</head>
+<body>
+
+<h2>Image Processing Demo</h2>
+
+<button onclick="sendJob()">
+    Submit Job
+</button>
+
+<p id="status"></p>
+
+<script>
+
+async function sendJob() {
+
+    document.getElementById("status").innerText =
+        "Submitting...";
+
+    const response = await fetch(
+        "/create-job",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }
+    );
+
+    const data = await response.json();
+
+    document.getElementById("status").innerText =
+        "Job ID: " + data.job_id;
+}
+
+</script>
+
+</body>
+</html>

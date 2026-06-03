@@ -204,8 +204,9 @@ KEDA Autoscaling
 │   ├── app.py
 │   ├── requirements.txt
 │   └── Dockerfile
-├── fastapi/
+├── frontend/
 │   ├── app.py
+│   ├── index.html
 ├── k8s/
 │   ├── worker-deployment.yaml
 │   ├── serviceaccount.yaml
@@ -216,11 +217,13 @@ KEDA Autoscaling
 ├── project01/
 │   ├── main.tf
 │   ├── providers.tf
+├── arch_layout.md
+├── project-1.png
 └── README.md
 ```
 
 - terraform folder creates resources like EKS, EC2, SQS, DynamoDB, S3, ECR, VPC and Subnets.
-- project01 folder contains main.tf and that passes values to create above resources.
+- project01 folder contains main.tf that refer infra module and passes values to create above aws resources.
 - Once resources are created, access EC2 bastion host and make sure index.html (/usr/share/nginx/html/index.html) and fastapi (/root/app.py) code is deployed in paths.
 - Go to nginx config /etc/nginx/nginx.conf and make below changes.
 ```yaml
